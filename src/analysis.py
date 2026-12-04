@@ -1,4 +1,4 @@
-"""Video game sales EDA — reusable analysis.
+"""Video game sales EDA - reusable analysis.
 
 Loads the bundled ``data/vgsales.csv`` (16,598 games, VGChartz scrape via
 Kaggle), cleans it the same way the notebook does, computes the genre /
