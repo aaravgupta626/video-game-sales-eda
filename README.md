@@ -1,8 +1,8 @@
-# Video Game Sales — Exploratory Data Analysis
+# Video Game Sales - Exploratory Data Analysis
 
 An exploratory analysis of 16,598 video games released between 1980 and
 2020 and the 8,811.97 million units they sold: which games sell, where,
-on what, and when — plus how concentrated the market is and how sales
+on what, and when - plus how concentrated the market is and how sales
 moved by decade.
 
 ## The question
@@ -14,19 +14,19 @@ what kinds of games sell best, and which platforms do people actually
 play on? This analysis answers that with sales data, in four parts plus
 three extensions:
 
-1. **Yearly trend** — total units sold per year, by region and globally.
-2. **Genre** — which genres sell the most, globally and in Japan.
-3. **Publisher** — which publishers sell the most.
-4. **Platform** — which platforms sell the most.
-5. *(Extension)* **Regional share** — how the global total splits across
+1. **Yearly trend** - total units sold per year, by region and globally.
+2. **Genre** - which genres sell the most, globally and in Japan.
+3. **Publisher** - which publishers sell the most.
+4. **Platform** - which platforms sell the most.
+5. *(Extension)* **Regional share** - how the global total splits across
    North America, Europe, Japan, and the rest of the world.
-6. *(Extension)* **Concentration** — the top 10 publishers' and
+6. *(Extension)* **Concentration** - the top 10 publishers' and
    platforms' shares of all units sold.
-7. *(Extension)* **Decade trend** — sales by decade.
+7. *(Extension)* **Decade trend** - sales by decade.
 
 ## The data
 
-`data/vgsales.csv` — 16,598 games that sold over 100,000 copies each,
+`data/vgsales.csv` - 16,598 games that sold over 100,000 copies each,
 scraped from VGChartz and distributed via Kaggle. Columns: `Rank`,
 `Name`, `Platform`, `Year`, `Genre`, `Publisher`, `NA_Sales`,
 `EU_Sales`, `JP_Sales`, `Other_Sales`, `Global_Sales` (sales in millions
@@ -38,15 +38,15 @@ course-provider S3 URL. That bucket no longer exists (verified
 2026-12-04: S3 returns `NoSuchBucket`, HTTP 404), so the file bundled
 here comes from a public GitHub mirror of the identical Kaggle dataset.
 Identity was verified against the original June 2020 saved outputs
-before use — the mirror reproduces every saved number exactly (see
+before use - the mirror reproduces every saved number exactly (see
 `data/README.md` for the check table, and `scripts/download_data.py`
 to re-verify the mirror). No data was fabricated.
 
 ## Method
 
 - **Cleaning.** Only `Year` (271 rows) and `Publisher` (58 rows) have
-  missing values. Those rows are dropped — 307 rows total, 1.9% of the
-  file — leaving **16,291 games**, and `Year` is cast to integer.
+  missing values. Those rows are dropped - 307 rows total, 1.9% of the
+  file - leaving **16,291 games**, and `Year` is cast to integer.
   Dropping is the right call here: a missing release year can't be
   guessed and a missing publisher can't be assigned. Every total below
   is computed on the cleaned 16,291 rows.
@@ -59,7 +59,7 @@ to re-verify the mirror). No data was fabricated.
 ## Results (verified by actual re-run, 2026-12-04)
 
 The notebook was re-executed end to end in the shared environment
-(Python 3.12, pandas 3.1.2) — 38 cells, 0 errors — and `src/analysis.py`
+(Python 3.12, pandas 3.1.2) - 38 cells, 0 errors - and `src/analysis.py`
 reproduces the same numbers and plots. **Every headline number matches
 the original June 2020 saved outputs exactly.**
 
@@ -67,7 +67,7 @@ the original June 2020 saved outputs exactly.**
 
 Sales grow slowly through the 1980s–90s, climb steeply from 2001, peak
 in **2008 at 678.90M units** (351.44M North America, 184.40M Europe,
-60.26M Japan, 82.39M elsewhere) — 7.7% of all units in the file — then
+60.26M Japan, 82.39M elsewhere) - 7.7% of all units in the file - then
 fall. 2009 is second at 667.30M.
 
 ![Yearly sales by region](plots/yearly_sales_by_region.png)
@@ -89,7 +89,7 @@ fall. 2009 is second at 667.30M.
 
 **Action is the top genre globally (1,722.84M, 19.6% of all units)** and
 leads in every region except Japan. **In Japan, Role-Playing leads by a
-wide margin — 350.29M units, 27.3% of all Japanese sales** — more than
+wide margin - 350.29M units, 27.3% of all Japanese sales** - more than
 double the next genre there (Action, 158.65M), and the only genre where
 Japan outsells North America.
 
@@ -110,7 +110,7 @@ Japan outsells North America.
 | Sega | 270.70 |
 | Namco Bandai Games | 253.65 |
 
-**Nintendo is the top publisher at 1,784.43M units — 20.3% of the total**,
+**Nintendo is the top publisher at 1,784.43M units - 20.3% of the total**,
 1.6× its nearest rival (Electronic Arts). 576 publishers appear in the
 file, but the top 10 take **70.6%** of all units sold.
 
@@ -162,12 +162,12 @@ The 2000s alone account for **52.6% of all units in the file**.
 
 ## Conclusions
 
-1. **The market peaked in 2008.** 678.90M units that year — 7.7% of the
-   entire file — at the height of the Wii/DS/PS3/Xbox 360 generation.
+1. **The market peaked in 2008.** 678.90M units that year - 7.7% of the
+   entire file - at the height of the Wii/DS/PS3/Xbox 360 generation.
    Sales rise almost monotonically from 2001 to 2008, then fall steadily.
 2. **Action is the global genre, Role-Playing is Japan's.** Action leads
    worldwide (1,722.84M) and in every region except Japan, where
-   Role-Playing dominates (350.29M) — the clearest regional taste
+   Role-Playing dominates (350.29M) - the clearest regional taste
    difference in the data.
 3. **Nintendo and the PS2 are the biggest single names.** Nintendo sold
    1,784.43M units (20.3% of the total) and the PlayStation 2 is the top
@@ -219,13 +219,13 @@ Repo layout:
 - **Modern pandas.** The old `groupby(...).agg(func={...})` call is
   replaced with the current API; the notebook runs cleanly on pandas 3.
 - **Narrative rewritten** as a standalone write-up (question, data,
-  method, findings, conclusions). All lesson boilerplate — instructions,
-  "things to do", submission steps, Colab links, image links — removed.
+  method, findings, conclusions). All lesson boilerplate - instructions,
+  "things to do", submission steps, Colab links, image links - removed.
 - **Conclusions section added** (the original had none), plus the three
   extensions (regional share, concentration, decade trend) and a
   limitations section.
 
-## Limitations — read before quoting these numbers
+## Limitations - read before quoting these numbers
 
 - **The data is a 2016 scrape, not a complete market record.** It covers
   games that sold over 100,000 copies, as tracked by VGChartz. Smaller
