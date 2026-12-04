@@ -1,0 +1,28 @@
+{
+  "rows_raw": 16598,
+  "rows_cleaned": 16291,
+  "rows_dropped": 307,
+  "year_range": [
+    1980,
+    2020
+  ],
+  "total_global_sales_m": 8811.97,
+  "peak_year": 2008,
+  "peak_year_global_sales_m": 678.9,
+  "top_genre_global": "Action",
+  "top_genre_global_sales_m": 1722.84,
+  "top_genre_japan": "Role-Playing",
+  "top_genre_japan_sales_m": 350.29,
+  "top_publisher": "Nintendo",
+  "top_publisher_sales_m": 1784.43,
+  "top_platform": "PS2",
+  "top_platform_sales_m": 1233.46,
+  "regional_share_pct": {
+    "North America": 49.1,
+    "Europe": 27.3,
+    "Japan": 14.6,
+    "Rest of world": 9.0
+  },
+  "top10_publisher_share_pct": 70.6,
+  "top10_platform_share_pct": 76.5
+}
