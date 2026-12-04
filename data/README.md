@@ -1,6 +1,6 @@
 # Data
 
-`vgsales.csv` — 16,598 video games that sold over 100,000 copies each,
+`vgsales.csv` - 16,598 video games that sold over 100,000 copies each,
 with regional and global unit sales (millions), 1980–2020.
 
 | Column | Meaning |
@@ -18,7 +18,7 @@ with regional and global unit sales (millions), 1980–2020.
 | `Global_Sales` | Units sold worldwide (millions) |
 
 After dropping the 307 rows missing `Year` or `Publisher`, 16,291 rows
-remain — the rows every number in this repo is computed from.
+remain - the rows every number in this repo is computed from.
 
 ## Provenance
 
@@ -34,7 +34,7 @@ dataset:
 ## Verification (2026-12-04)
 
 Identity was verified against the original notebook's saved outputs
-(June 2020) *before* use — the mirror reproduces them exactly:
+(June 2020) *before* use - the mirror reproduces them exactly:
 
 | Check | Mirror (after the notebook's cleaning) | Original saved output |
 |---|---|---|
