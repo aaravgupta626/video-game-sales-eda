@@ -87,7 +87,7 @@ def main() -> None:
     print(f"downloaded md5: {got_md5}")
     if got_md5 != EXPECTED_MD5:
         print(f"MISMATCH: bundled file md5 is {EXPECTED_MD5}")
-        print("The mirror's file has changed — do not overwrite the bundled copy blindly.")
+        print("The mirror's file has changed - do not overwrite the bundled copy blindly.")
         tmp.unlink(missing_ok=True)
         sys.exit(1)
     problems = check_aggregates(pd.read_csv(tmp))

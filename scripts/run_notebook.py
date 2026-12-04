@@ -30,7 +30,7 @@ def main() -> None:
     ]
     nbformat.write(nb, NB)
     if errors:
-        raise SystemExit(f"FAILED — {len(errors)} erroring cell(s): {errors}")
+        raise SystemExit(f"FAILED - {len(errors)} erroring cell(s): {errors}")
     print(f"executed {NB} cleanly: {len(nb.cells)} cells, 0 errors")
 
 

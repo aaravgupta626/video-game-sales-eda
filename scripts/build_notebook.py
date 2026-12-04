@@ -35,14 +35,14 @@ def build() -> nbf.NotebookNode:
 
     nb.cells = [
         md("""
-# Video Game Sales — Exploratory Data Analysis
+# Video Game Sales - Exploratory Data Analysis
 
 An exploratory analysis of 16,598 video games (1980–2020) and the
 8,811.97 million units they sold. The question is a market-entry one:
-**which games sell, where, on what, and when?** — broken into four parts:
+**which games sell, where, on what, and when?** - broken into four parts:
 
 1. How did total units sold grow year by year, in each region and globally?
-2. Which genres sell the most — globally, and in Japan specifically?
+2. Which genres sell the most - globally, and in Japan specifically?
 3. Which publishers sell the most?
 4. Which platforms sell the most?
 
@@ -53,7 +53,7 @@ publishers and platforms, and sales by decade.
         md("""
 ## The data
 
-`data/vgsales.csv` — 16,598 games that sold over 100,000 copies each,
+`data/vgsales.csv` - 16,598 games that sold over 100,000 copies each,
 scraped from VGChartz and distributed via Kaggle (see `data/README.md`
 for provenance and the verification against the original 2020 run).
 Sales are in **millions of units**.
@@ -91,8 +91,8 @@ df.shape  # (rows, columns)
 ## 2. Treat the missing values
 
 Only `Year` (271 rows) and `Publisher` (58 rows) have missing values.
-I drop those rows — 307 rows in total (22 rows are missing both), 1.9% of
-the file — leaving 16,291 games, and cast `Year` to integer. Dropping
+I drop those rows - 307 rows in total (22 rows are missing both), 1.9% of
+the file - leaving 16,291 games, and cast `Year` to integer. Dropping
 rather than imputing is the right call here: a missing release year can't
 be guessed, and a missing publisher can't be assigned, and the loss is
 small. One consequence to keep in mind: every total below is computed on
@@ -111,13 +111,13 @@ df.isnull().sum()
 df.shape
 """),
         md("""
-## 3. Yearly trend — total units sold per year
+## 3. Yearly trend - total units sold per year
 
 Grouping by release year and summing each region's sales shows the
 market's shape: slow growth through the 1980s and 1990s, a steep climb
 from 2001, a peak in 2008, then a decline. Note the tail of the series:
 2016 drops to 70.90M and the file has a single 2017 game (0.05M) and one
-2020 game (0.29M) — the dataset is a 2016 scrape, so 2016 is a partial
+2020 game (0.29M) - the dataset is a 2016 scrape, so 2016 is a partial
 year and the post-2015 fall is at least partly a coverage artefact, not
 necessarily a market collapse (see Limitations).
 """),
@@ -134,14 +134,14 @@ for col in COLS:
     plt.plot(yearly.index, yearly[col], marker="o", ms=3)
     plt.xlabel("Release year")
     plt.ylabel("Units sold (million)")
-    plt.title(f"Units sold per year — {col}")
+    plt.title(f"Units sold per year - {col}")
     plt.grid(alpha=0.3)
     plt.show()
 """),
         md("""
 **Q: In which year were the most games sold globally, and how many?**
 
-**A: 2008 — 678.90 million units** (351.44M in North America, 184.40M in
+**A: 2008 - 678.90 million units** (351.44M in North America, 184.40M in
 Europe, 60.26M in Japan, 82.39M elsewhere). 2008 alone is 7.7% of all
 units in the file. 2009 is second at 667.30M.
 """),
@@ -149,7 +149,7 @@ units in the file. 2009 is second at 667.30M.
 yearly[yearly["Global_Sales"] == yearly["Global_Sales"].max()]
 """),
         md("""
-## 4. Genre — total units sold per genre
+## 4. Genre - total units sold per genre
 
 Action dominates globally (1,722.84M, 19.6% of all units), followed by
 Sports (1,309.24M) and Shooter (1,026.20M). Japan is the exception: it is
@@ -170,7 +170,7 @@ plt.show()
         md("""
 **Q: Which genre is most popular in Japan, and how many units did it sell there?**
 
-**A: Role-Playing — 350.29 million units in Japan**, 27.3% of all Japanese
+**A: Role-Playing - 350.29 million units in Japan**, 27.3% of all Japanese
 sales in the file. The next genre in Japan, Action, sold less than half
 that (158.65M). Role-Playing is also the only genre where Japan outsells
 North America (350.29M vs 326.50M).
@@ -186,16 +186,16 @@ for col in COLS:
         md("""
 **Q: Which genre sells the most globally, and how much?**
 
-**A: Action — 1,722.84 million units**, ahead of Sports (1,309.24M) and
+**A: Action - 1,722.84 million units**, ahead of Sports (1,309.24M) and
 Shooter (1,026.20M). Action leads in every region except Japan.
 """),
         md("""
-## 5. Publisher — total units sold per publisher
+## 5. Publisher - total units sold per publisher
 
 576 publishers appear in the file. Nintendo is far ahead of everyone
 else; Electronic Arts is second. (Note: in the original 2020 notebook the
 two print loops in this section and the next mistakenly re-printed the
-*genre* table — the code here prints the publisher and platform tables
+*genre* table - the code here prints the publisher and platform tables
 it was meant to.)
 """),
         code("""
@@ -215,14 +215,14 @@ plt.show()
         md("""
 **Q: Which publisher sells the most units globally, and how much?**
 
-**A: Nintendo — 1,784.43 million units**, 20.3% of all units in the file —
+**A: Nintendo - 1,784.43 million units**, 20.3% of all units in the file -
 more than the next two publishers (Electronic Arts, 1,093.39M, and
 Activision, 721.41M) combined would suggest at first glance, and over
 1.6× Electronic Arts alone. Nintendo's lead is driven by the Wii/DS era
 plus its back catalogue (Wii Sports alone is 82.74M).
 """),
         md("""
-## 6. Platform — total units sold per platform
+## 6. Platform - total units sold per platform
 
 31 platforms appear in the file. The PlayStation 2 is the best-selling
 platform by a clear margin, and the top 10 platforms account for 76.5%
@@ -245,13 +245,13 @@ plt.show()
         md("""
 **Q: On which platform were the most units sold globally, and how many?**
 
-**A: PlayStation 2 (PS2) — 1,233.46 million units**, ahead of the Xbox 360
+**A: PlayStation 2 (PS2) - 1,233.46 million units**, ahead of the Xbox 360
 (969.60M) and PlayStation 3 (949.35M). The PS2's lead reflects its long
 life (2000–2013) and huge installed base; the Wii (909.81M) and DS
 (818.91M) round out the top five.
 """),
         md("""
-## 7. Extension — regional share
+## 7. Extension - regional share
 
 North America is roughly half the market in this file (49.1% of units),
 Europe a bit over a quarter (27.3%), Japan 14.6%, and the rest of the
@@ -276,14 +276,14 @@ plt.tight_layout()
 plt.show()
 """),
         md("""
-## 8. Extension — concentration and the decade trend
+## 8. Extension - concentration and the decade trend
 
 **Concentration.** The top 10 publishers take 70.6% of all units and the
-top 10 platforms 76.5% — this is a market dominated by a few big names,
+top 10 platforms 76.5% - this is a market dominated by a few big names,
 with a long tail of 576 publishers and 31 platforms behind them.
 
 **Decades.** The 2000s are the story of this dataset: 4,636.08M units,
-52.6% of the total, from 9,183 games — more than the 1980s, 1990s and
+52.6% of the total, from 9,183 games - more than the 1980s, 1990s and
 2010s combined in unit terms. The 2010s (2,520.11M) look smaller, but
 that is partly the coverage artefact noted above: the scrape stops in
 2016, so the decade is cut short.
@@ -314,13 +314,13 @@ plt.show()
         md("""
 ## Conclusions
 
-1. **The market peaked in 2008.** 678.90M units were sold that year —
-   7.7% of the entire 1980–2020 file — at the height of the Wii/DS/PS3/
+1. **The market peaked in 2008.** 678.90M units were sold that year -
+   7.7% of the entire 1980–2020 file - at the height of the Wii/DS/PS3/
    Xbox 360 generation. Sales rise almost monotonically from 2001 to
    2008, then fall steadily.
 2. **Action is the global genre, Role-Playing is Japan's.** Action leads
    worldwide (1,722.84M) and in every region except Japan, where
-   Role-Playing dominates (350.29M, 27.3% of Japanese sales) — the clearest
+   Role-Playing dominates (350.29M, 27.3% of Japanese sales) - the clearest
    regional taste difference in the data.
 3. **Nintendo and the PS2 are the biggest single names.** Nintendo sold
    1,784.43M units (20.3% of the total, 1.6× its nearest rival) and the
@@ -334,7 +334,7 @@ plt.show()
    from games released in 2000–2009.
 """),
         md("""
-## Limitations — read before quoting these numbers
+## Limitations - read before quoting these numbers
 
 - **The data is a 2016 scrape, not a complete market record.** It covers
   games that sold over 100,000 copies, as tracked by VGChartz. Smaller
@@ -350,7 +350,7 @@ plt.show()
   (1.9%) mean every total here is marginally below the raw file's total.
   The headline figures (PS2 1,233.46M, Nintendo 1,784.43M, 2008 678.90M,
   Action 1,722.84M, Role-Playing in Japan 350.29M) reproduce the original
-  June 2020 run exactly on the verified mirror dataset — see
+  June 2020 run exactly on the verified mirror dataset - see
   `data/README.md`.
 - **What I'd do next:** join critic/user scores (e.g. Metacritic) to test
   whether better-reviewed games actually sell more; split the yearly
